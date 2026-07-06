@@ -1,0 +1,25 @@
+// Countries — French names + ISO codes (flag = assets/flags/<code>.svg)
+window.WC_TEAMS = [
+  ["de","Allemagne"],["ar","Argentine"],["au","Australie"],["at","Autriche"],
+  ["be","Belgique"],["ba","Bosnie-Herzégovine"],["br","Brésil"],["ca","Canada"],
+  ["cv","Cap-Vert"],["cl","Chili"],["cn","Chine"],["co","Colombie"],
+  ["kr","Corée du Sud"],["cr","Costa Rica"],["ci","Côte d'Ivoire"],["hr","Croatie"],
+  ["dk","Danemark"],["dz","Algérie"],["eg","Égypte"],["ae","Émirats arabes unis"],
+  ["ec","Équateur"],["gb-sct","Écosse"],["es","Espagne"],["us","États-Unis"],
+  ["gb-eng","Angleterre"],["fr","France"],["gh","Ghana"],["gr","Grèce"],
+  ["gt","Guatemala"],["hn","Honduras"],["hu","Hongrie"],["in","Inde"],
+  ["id","Indonésie"],["iq","Irak"],["ir","Iran"],["ie","Irlande"],
+  ["is","Islande"],["it","Italie"],["jm","Jamaïque"],["jp","Japon"],
+  ["jo","Jordanie"],["ke","Kenya"],["ma","Maroc"],["ml","Mali"],
+  ["mx","Mexique"],["ng","Nigéria"],["no","Norvège"],["nz","Nouvelle-Zélande"],
+  ["ug","Ouganda"],["uz","Ouzbékistan"],["py","Paraguay"],["nl","Pays-Bas"],
+  ["gb-wls","Pays de Galles"],["pe","Pérou"],["pl","Pologne"],["pt","Portugal"],
+  ["qa","Qatar"],["cd","RD Congo"],["cz","Tchéquie"],["ro","Roumanie"],
+  ["rs","Serbie"],["sn","Sénégal"],["sk","Slovaquie"],["si","Slovénie"],
+  ["za","Afrique du Sud"],["sd","Soudan"],["se","Suède"],["ch","Suisse"],
+  ["sa","Arabie saoudite"],["bf","Burkina Faso"],["cm","Cameroun"],["ao","Angola"],
+  ["mz","Mozambique"],["tn","Tunisie"],["tr","Turquie"],["ua","Ukraine"],
+  ["uy","Uruguay"],["ve","Venezuela"],["pa","Panama"],["bo","Bolivie"],
+  ["et","Éthiopie"],["om","Oman"],["th","Thaïlande"],["vn","Viêt Nam"],
+  ["ru","Russie"],["fi","Finlande"],["no","Norvège"]
+];

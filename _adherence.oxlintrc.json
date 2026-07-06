@@ -1,0 +1,138 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "bracket.js",
+              "data/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Oswald|Anton))/i]",
+        "message": "Font not provided by the design system. Available: Oswald, Anton."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--accent-green",
+      "--bg-0",
+      "--bg-1",
+      "--bg-2",
+      "--bg-3",
+      "--card-bot",
+      "--card-hover-bot",
+      "--card-hover-top",
+      "--card-top",
+      "--font-condensed",
+      "--font-display",
+      "--fs-final",
+      "--fs-final-date",
+      "--fs-legend",
+      "--fs-round-label",
+      "--fs-team",
+      "--fs-team-sm",
+      "--gold-1",
+      "--gold-2",
+      "--gold-3",
+      "--gold-4",
+      "--gold-5",
+      "--gold-gradient",
+      "--gold-gradient-h",
+      "--line-gold",
+      "--line-gold-soft",
+      "--surface-card",
+      "--surface-card-hover",
+      "--text-1",
+      "--text-2",
+      "--text-gold",
+      "--text-muted",
+      "--track-label",
+      "--track-name",
+      "--w-label",
+      "--w-name",
+      "--wire"
+    ],
+    "tokenKinds": {
+      "--bg-0": "color",
+      "--bg-1": "color",
+      "--bg-2": "color",
+      "--bg-3": "color",
+      "--card-top": "color",
+      "--card-bot": "color",
+      "--card-hover-top": "color",
+      "--card-hover-bot": "color",
+      "--gold-1": "color",
+      "--gold-2": "color",
+      "--gold-3": "color",
+      "--gold-4": "color",
+      "--gold-5": "color",
+      "--line-gold": "color",
+      "--line-gold-soft": "color",
+      "--wire": "color",
+      "--text-1": "font",
+      "--text-2": "font",
+      "--text-muted": "font",
+      "--text-gold": "font",
+      "--accent-green": "color",
+      "--surface-card": "color",
+      "--surface-card-hover": "color",
+      "--gold-gradient": "color",
+      "--gold-gradient-h": "color",
+      "--font-condensed": "font",
+      "--font-display": "font",
+      "--fs-team": "spacing",
+      "--fs-team-sm": "spacing",
+      "--fs-round-label": "radius",
+      "--fs-final": "spacing",
+      "--fs-final-date": "spacing",
+      "--fs-legend": "spacing",
+      "--w-name": "other",
+      "--w-label": "other",
+      "--track-label": "spacing",
+      "--track-name": "spacing"
+    },
+    "fontFamilies": [
+      "Anton",
+      "Oswald"
+    ]
+  }
+}

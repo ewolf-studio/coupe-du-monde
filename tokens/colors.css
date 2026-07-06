@@ -1,0 +1,42 @@
+/* Coupe du Monde — Colour tokens
+   Dark, cinematic "trophy" palette: deep charcoal grounds, warm gold accents. */
+:root {
+  /* Grounds */
+  --bg-0: #08080a;          /* outer stage */
+  --bg-1: #0b0b0d;          /* board base */
+  --bg-2: #121014;          /* board vignette mid */
+  --bg-3: #17151b;          /* panel / topbar */
+
+  /* Card / box surfaces (subtle vertical gradient) */
+  --card-top: #1b1922;
+  --card-bot: #100e14;
+  --card-hover-top: #241f13;
+  --card-hover-bot: #16130c;
+
+  /* Gold system */
+  --gold-1: #f4d88a;        /* highlight */
+  --gold-2: #e4b84c;        /* primary gold */
+  --gold-3: #c9a227;        /* mid gold */
+  --gold-4: #8a6c1f;        /* deep gold */
+  --gold-5: #4a3c18;        /* border shadow gold */
+
+  /* Lines / borders */
+  --line-gold: rgba(228, 184, 76, 0.55);
+  --line-gold-soft: rgba(228, 184, 76, 0.28);
+  --wire: #b8912f;          /* connector strokes */
+
+  /* Text */
+  --text-1: #f5eede;        /* team names, primary */
+  --text-2: #cbbf9f;        /* secondary */
+  --text-muted: #6f6a5c;    /* placeholders "à définir" */
+  --text-gold: #e6c25e;     /* labels */
+
+  /* Accent (trophy base green, used sparingly) */
+  --accent-green: #1f7a4d;
+
+  /* Semantic */
+  --surface-card: linear-gradient(180deg, var(--card-top), var(--card-bot));
+  --surface-card-hover: linear-gradient(180deg, var(--card-hover-top), var(--card-hover-bot));
+  --gold-gradient: linear-gradient(180deg, var(--gold-1), var(--gold-3) 55%, var(--gold-4));
+  --gold-gradient-h: linear-gradient(90deg, var(--gold-4), var(--gold-2) 50%, var(--gold-4));
+}

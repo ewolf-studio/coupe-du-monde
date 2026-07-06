@@ -1,0 +1,24 @@
+/* Coupe du Monde — Typography tokens
+   Condensed grotesque for team names & labels; heavy display for FINALE. */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Anton&display=swap');
+
+:root {
+  --font-condensed: 'Oswald', 'Arial Narrow', system-ui, sans-serif; /* names, labels, UI */
+  --font-display: 'Anton', 'Oswald', Impact, sans-serif;             /* FINALE title */
+
+  /* Sizes (px on a 1920×1080 board) */
+  --fs-team: 15px;          /* team name */
+  --fs-team-sm: 13px;       /* long names */
+  --fs-round-label: 15px;   /* column headers */
+  --fs-final: 60px;         /* FINALE */
+  --fs-final-date: 20px;    /* 19 JUILLET */
+  --fs-legend: 13px;
+
+  /* Weights */
+  --w-name: 600;  /* @kind other */
+  --w-label: 700; /* @kind other */
+
+  /* Tracking */
+  --track-label: 0.16em;
+  --track-name: 0.03em;
+}
