@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bracket.ewolf.online/sitemap.xml
+
+# Contenu pour agents IA (llmstxt.org)
+# https://bracket.ewolf.online/llms.txt
