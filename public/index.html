@@ -1,0 +1,109 @@
+<!-- @dsCard group="Application" viewport="1920x1080" name="Tableau final — interactif" subtitle="Bracket 32 équipes éditable · export PNG 16:9" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Générateur de bracket Coupe du Monde 2026 | Tableau final à remplir</title>
+<meta name="description" content="Crée ton pronostic complet de la Coupe du Monde 2026. Remplis le tableau des phases finales, des 16es de finale jusqu'à la finale du 19 juillet, et exporte ton bracket en image. Résultats officiels à jour au format texte : https://bracket.ewolf.online/llms.txt">
+<meta name="keywords" content="bracket coupe du monde 2026, tableau coupe du monde 2026, pronostic mondial 2026, phases finales, générateur bracket">
+<link rel="canonical" href="https://bracket.ewolf.online/">
+<meta name="ai-content" content="https://bracket.ewolf.online/llms.txt">
+<link rel="alternate" type="text/markdown" href="https://bracket.ewolf.online/llms.txt" title="Résultats en markdown">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Mister Wolfgang">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bracket.ewolf.online/">
+<meta property="og:title" content="Générateur de bracket Coupe du Monde 2026">
+<meta property="og:description" content="Remplis ton tableau des phases finales, des 16es jusqu'à la finale, et partage ton pronostic en image.">
+<meta property="og:image" content="https://bracket.ewolf.online/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="eWolf">
+<meta property="article:author" content="Mister Wolfgang">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Générateur de bracket Coupe du Monde 2026">
+<meta name="twitter:description" content="Crée et partage ton pronostic complet de la Coupe du Monde 2026.">
+<meta name="twitter:image" content="https://bracket.ewolf.online/assets/preview.png">
+
+<link rel="stylesheet" href="styles/index.css">
+<link rel="stylesheet" href="styles/bracket.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Manrope:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="data/teams.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js"></script>
+</head>
+<body>
+  <p class="sr-only">Générateur de bracket interactif de la Coupe du Monde 2026 : tableau des phases finales, des 16es de finale à la finale du 19 juillet, avec export du pronostic en image. Le tableau est rendu en JavaScript. Les résultats officiels à jour sont disponibles au format texte : https://bracket.ewolf.online/llms.txt</p>
+  <div id="topbar">
+    <h1 class="brand">Générateur de bracket Coupe du Monde 2026 <span>— Tableau final</span></h1>
+    <div class="hint">Cliquez une équipe pour la modifier</div>
+    <div class="spacer"></div>
+    <button class="btn" id="reset-btn">Réinitialiser</button>
+    <button class="btn primary" id="export-btn">Exporter en PNG</button>
+  </div>
+
+  <p class="mobile-note">Cet outil est pensé pour un grand écran. Sur mobile, fais défiler et zoome pour naviguer dans le tableau, ou ouvre la page sur ordinateur pour l'expérience complète.</p>
+
+  <div id="stage">
+    <div id="board">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <svg id="wires" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6a5320"/>
+            <stop offset="0.5" stop-color="#e4b84c"/>
+            <stop offset="1" stop-color="#6a5320"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div id="centre-layer"></div>
+      <a id="brand-lockup" href="https://ewolf.online/" target="_blank" rel="noopener">
+        <img src="assets/ewolf-mark-white.png" alt="eWolf STUDIO">
+        <span class="bl-name">eWolf<small>STUDIO</small></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- reusable shield def for slots -->
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="goldShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d88a"/><stop offset="0.55" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6c1f"/>
+    </linearGradient>
+  </defs></svg>
+
+  <div id="picker">
+    <div class="pk-head">
+      <div id="pk-caption"></div>
+      <div class="pk-row">
+        <input type="text" id="pk-search" placeholder="Rechercher un pays…" autocomplete="off">
+        <button class="pk-clear" id="pk-clear">Vider</button>
+      </div>
+    </div>
+    <div class="pk-list" id="pk-list"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <noscript>
+    <p style="padding:20px;color:#ddd;font-family:sans-serif;">
+      Ce générateur de bracket de la Coupe du Monde 2026 nécessite JavaScript pour être édité.
+      Active JavaScript pour remplir le tableau des phases finales (16es, 8es, quarts, demi-finales, finale) et exporter ton pronostic en image.
+    </p>
+    <p style="padding:0 20px 20px;color:#8a857a;font-family:sans-serif;font-size:12px;">
+      Version machine de cette page : https://bracket.ewolf.online/llms.txt
+    </p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

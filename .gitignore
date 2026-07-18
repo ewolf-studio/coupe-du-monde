@@ -1,0 +1,5 @@
+node_modules/
+
+# Secrets de déploiement (voir .env.example)
+.env
+.env.local

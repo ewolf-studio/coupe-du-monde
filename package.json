@@ -1,0 +1,17 @@
+{
+  "name": "coupe-du-monde",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visualisation interactive du tableau final (bracket) de la Coupe du Monde — sombre, cinématique, or. Édition des équipes et export PNG 16:9.",
+  "homepage": "https://github.com/ewolf-studio/coupe-du-monde",
+  "scripts": {
+    "dev": "serve -l 3000 public",
+    "start": "npm run dev",
+    "deploy": "bash deploy.sh",
+    "deploy:dry": "bash deploy.sh --dry",
+    "deploy:git": "git push origin main"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}

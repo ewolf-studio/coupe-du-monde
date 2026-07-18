@@ -1,0 +1,268 @@
+/* Coupe du Monde — styles de l'application bracket.
+   Extrait du <style> inline de index.html. Dépend des tokens (styles.css). */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-condensed);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Top bar (outside the export board) ---------- */
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 58px; z-index: 50;
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, #17151b, #0d0c10);
+  border-bottom: 1px solid var(--line-gold-soft);
+}
+#topbar .brand {
+  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 14px; color: var(--text-gold); white-space: nowrap;
+  margin: 0;
+}
+#topbar .brand span { color: var(--text-2); font-weight: 400; }
+#topbar .hint {
+  font-size: 12px; color: var(--text-muted); letter-spacing: .04em;
+  text-transform: uppercase; margin-left: 4px;
+}
+#topbar .spacer { flex: 1; }
+.btn {
+  font-family: var(--font-condensed); font-weight: 600; font-size: 13px;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line-gold);
+  color: var(--text-1); background: transparent; transition: all .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(228,184,76,.1); }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  color: #1a1408; border: none;
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-3) 60%, var(--gold-4));
+  box-shadow: 0 2px 10px rgba(228,184,76,.25);
+}
+.btn.primary:hover { filter: brightness(1.07); background: linear-gradient(180deg, var(--gold-1), var(--gold-3) 60%, var(--gold-4)); }
+
+/* ---------- Stage / board ---------- */
+#stage {
+  position: absolute; inset: 58px 0 0 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#board {
+  position: relative; width: 1920px; height: 1080px;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  background:
+    radial-gradient(120% 90% at 50% 46%, #1a1820 0%, #100e14 45%, #09080b 100%);
+  overflow: hidden;
+}
+/* corner rule accents */
+#board .corner {
+  position: absolute; width: 210px; height: 210px; pointer-events: none; opacity: .8;
+}
+#board .corner::before, #board .corner::after {
+  content: ""; position: absolute; background: linear-gradient(90deg, var(--gold-4), var(--gold-2));
+}
+#board .corner.tl { top: 26px; left: 26px; }
+#board .corner.tr { top: 26px; right: 26px; }
+#board .corner.bl { bottom: 26px; left: 26px; }
+#board .corner.br { bottom: 26px; right: 26px; }
+#board .corner.tl::before, #board .corner.bl::before { left: 0; width: 2px; height: 100%; }
+#board .corner.tr::before, #board .corner.br::before { right: 0; width: 2px; height: 100%; }
+#board .corner.tl::after,  #board .corner.tr::after  { top: 0; height: 2px; width: 100%; }
+#board .corner.bl::after,  #board .corner.br::after  { bottom: 0; height: 2px; width: 100%; }
+
+#wires { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+/* ---------- Round headers ---------- */
+.round-label {
+  position: absolute; z-index: 3; transform: translateX(-50%);
+  top: 54px; text-align: center; pointer-events: none;
+  color: var(--text-gold); font-weight: 700;
+  letter-spacing: var(--track-label); text-transform: uppercase;
+  font-size: var(--fs-round-label);
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+.round-label small { display:block; font-size: 11px; color: var(--text-2); letter-spacing:.1em; font-weight:400; margin-top:2px; }
+
+/* ---------- Match box ---------- */
+.box {
+  position: absolute; z-index: 2; border-radius: 14px;
+  background: var(--surface-card);
+  border: 1.5px solid var(--line-gold);
+  box-shadow: 0 6px 20px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.03);
+  overflow: hidden;
+}
+.box .team {
+  display: flex; align-items: center; gap: 12px;
+  height: 50%; padding: 0 13px; cursor: pointer;
+  transition: background .13s ease;
+}
+.box .team:first-child { border-bottom: 1px solid var(--line-gold-soft); }
+.box .team:hover { background: rgba(228,184,76,.10); }
+.box .team .flag {
+  flex: 0 0 auto; width: 34px; height: 24px; border-radius: 3px;
+  object-fit: cover; background: #222;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.5);
+}
+.box .team .name {
+  font-weight: var(--w-name); letter-spacing: var(--track-name);
+  text-transform: uppercase; font-size: var(--fs-team);
+  color: var(--text-1); line-height: 1.03; flex: 0 1 auto;
+  white-space: nowrap;
+}
+.box .team.long .name { font-size: 12.5px; white-space: normal; line-height: 1.02; }
+/* empty slot */
+.box .team.locked { cursor: default; }
+.box .team.locked:hover { background: transparent; }
+.box .team .score {
+  margin-left: auto; padding-left: 8px; font-weight: 700; font-size: 15px;
+  color: var(--text-muted); letter-spacing: .02em; flex: 0 0 auto;
+}
+.box .team .score.win { color: var(--text-gold); }
+.box .team .score .mkr { font-size: 8px; margin-left: 2px; font-weight: 600; vertical-align: super; }
+.match-date {
+  position: absolute; text-align: center; font-size: 15px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: #C5B99A; pointer-events: none;
+}
+.box .team.empty { cursor: pointer; }
+.box .team.empty .name { color: var(--text-muted); font-weight: 500; letter-spacing:.1em; }
+.box .team .shield {
+  flex: 0 0 auto; width: 26px; height: 30px; opacity: .85;
+}
+.box.champion { border-color: var(--gold-2); box-shadow: 0 0 0 1px var(--gold-3), 0 8px 30px rgba(228,184,76,.3); }
+
+/* ---------- Centre: trophy + FINALE ---------- */
+#trophy { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); height: 210px; width: auto; filter: drop-shadow(0 14px 34px rgba(0,0,0,.55)); }
+#finale-title {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-display); font-size: 54px;
+  letter-spacing: .05em; line-height: .9; white-space: nowrap;
+  color: #ecc768; text-shadow: 0 2px 14px rgba(228,184,76,.35), 0 1px 0 #8a6c1f;
+}
+#finale-date {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
+  font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 20px; color: #C5B99A; white-space: nowrap;
+}
+
+/* legend */
+#legend {
+  position: absolute; z-index: 3; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--fs-legend); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-2);
+}
+#legend .shield { width: 18px; height: 21px; }
+
+/* ---------- Signature eWolf STUDIO (dans le board -> exportée en PNG) ---------- */
+#brand-lockup {
+  position: absolute; z-index: 6; left: 50%; bottom: 40px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 0; text-decoration: none; cursor: pointer;
+}
+#brand-lockup img { width: 74px; height: 74px; object-fit: contain; }
+#brand-lockup .bl-name {
+  margin-left: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700;
+  font-size: 33px; letter-spacing: -0.01em; color: #fff; line-height: 1;
+}
+#brand-lockup .bl-name small {
+  display: block; font-family: 'Manrope', system-ui, sans-serif; font-weight: 600;
+  font-size: 13px; letter-spacing: 0.32em; color: #c0a9f8; margin-top: 6px;
+}
+
+/* ---------- Country picker popover ---------- */
+#picker {
+  position: fixed; z-index: 100; width: 300px; max-height: 420px; display: none;
+  flex-direction: column;
+  background: #14121a; border: 1px solid var(--line-gold);
+  border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.7);
+  overflow: hidden;
+}
+#picker.open { display: flex; }
+#picker .pk-head { padding: 10px; border-bottom: 1px solid var(--line-gold-soft); display:flex; flex-direction:column; gap:8px; }
+#picker .pk-row { display:flex; gap:8px; }
+#picker #pk-caption { display:none; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-gold); font-weight:600; padding:1px 2px; }
+#picker input {
+  flex: 1; background: #0d0c11; border: 1px solid var(--line-gold-soft);
+  border-radius: 7px; padding: 8px 10px; color: var(--text-1);
+  font-family: var(--font-condensed); font-size: 14px; letter-spacing: .03em;
+}
+#picker input:focus { outline: none; border-color: var(--line-gold); }
+#picker .pk-clear {
+  flex: 0 0 auto; padding: 0 12px; border: 1px solid var(--line-gold-soft);
+  background: transparent; color: var(--text-2); border-radius: 7px; cursor: pointer;
+  font-family: var(--font-condensed); font-size: 12px; letter-spacing:.08em; text-transform: uppercase;
+}
+#picker .pk-clear:hover { background: rgba(228,184,76,.1); color: var(--text-1); }
+#picker .pk-list { overflow-y: auto; padding: 6px; }
+#picker .pk-item {
+  display: flex; align-items: center; gap: 11px; padding: 8px 10px;
+  border-radius: 7px; cursor: pointer;
+}
+#picker .pk-item:hover, #picker .pk-item.active { background: rgba(228,184,76,.14); }
+#picker .pk-item img { width: 28px; height: 20px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+#picker .pk-item span { font-size: 14px; letter-spacing: .02em; }
+#picker .pk-list::-webkit-scrollbar { width: 8px; }
+#picker .pk-list::-webkit-scrollbar-thumb { background: var(--gold-5); border-radius: 4px; }
+
+/* toast */
+#toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #14121a; border: 1px solid var(--line-gold); color: var(--text-1);
+  padding: 11px 20px; border-radius: 10px; z-index: 200; font-size: 13px;
+  letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: all .25s ease;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- SEO intro (visible, indexable, discret) ---------- */
+#seo-intro {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  padding: 4px 22px; height: 26px; overflow: hidden;
+  background: #0b0a0e; border-top: 1px solid var(--line-gold-soft);
+  font-size: 11px; letter-spacing: .04em; color: var(--text-muted);
+  white-space: nowrap; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 16px;
+}
+#seo-intro a { color: var(--text-2); text-decoration: none; }
+#seo-intro .intro-text { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+#seo-intro .llms-link { flex: 0 0 auto; margin-left: auto; color: var(--text-gold); }
+#seo-intro .llms-link:hover { text-decoration: underline; }
+
+/* ---------- Mobile / small screens fallback ---------- */
+@media (max-width: 1024px) {
+  html, body { overflow: auto; height: auto; min-height: 100%; }
+  #topbar { position: sticky; height: auto; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  #topbar .hint { display: none; }
+  #stage {
+    position: static; inset: auto;
+    overflow: auto; -webkit-overflow-scrolling: touch;
+    padding: 12px;
+  }
+  #board { transform: none; }
+  #seo-intro { position: static; height: auto; white-space: normal; padding: 12px 16px; }
+  .mobile-note { display: block; }
+}
+.mobile-note {
+  display: none; padding: 14px 16px; margin: 0;
+  background: rgba(228,184,76,.08); border-bottom: 1px solid var(--line-gold-soft);
+  color: var(--text-2); font-size: 13px; letter-spacing: .03em; line-height: 1.4;
+}
+@media (max-width: 1024px) { .mobile-note { display: block; } }
