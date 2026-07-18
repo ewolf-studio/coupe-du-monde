@@ -1,0 +1,27 @@
+{
+  "siteUrl": "https://bracket.ewolf.online",
+  "lang": "fr",
+  "title": "Générateur de bracket Coupe du Monde 2026 | Tableau final à remplir",
+  "description": "Crée ton pronostic complet de la Coupe du Monde 2026. Remplis le tableau des phases finales, des 16es de finale jusqu'à la finale du 19 juillet, et exporte ton bracket en image. Résultats officiels à jour au format texte : https://bracket.ewolf.online/llms.txt",
+  "keywords": [
+    "bracket coupe du monde 2026",
+    "tableau coupe du monde 2026",
+    "pronostic mondial 2026",
+    "phases finales",
+    "générateur bracket"
+  ],
+  "author": "Mister Wolfgang",
+  "siteName": "eWolf",
+  "locale": "fr_FR",
+  "image": "/assets/preview.png",
+  "imageWidth": 1200,
+  "imageHeight": 630,
+  "ogTitle": "Générateur de bracket Coupe du Monde 2026",
+  "ogDescription": "Remplis ton tableau des phases finales, des 16es jusqu'à la finale, et partage ton pronostic en image.",
+  "llmsTitle": "Résultats en markdown",
+  "srOnly": "Générateur de bracket interactif de la Coupe du Monde 2026 : tableau des phases finales, des 16es de finale à la finale du 19 juillet, avec export du pronostic en image. Le tableau est rendu en JavaScript. Les résultats officiels à jour sont disponibles au format texte.",
+  "noscript": "Ce générateur de bracket de la Coupe du Monde 2026 nécessite JavaScript pour être édité. Active JavaScript pour remplir le tableau des phases finales (16es, 8es, quarts, demi-finales, finale) et exporter ton pronostic en image.",
+  "sitemap": ["/"],
+  "robots": { "allow": true },
+  "llmsFile": "llms.source.md"
+}

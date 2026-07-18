@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "serve -l 3000 public",
     "start": "npm run dev",
+    "seo": "npx -y github:ewolf-studio/ewolf-seo-kit build",
+    "seo:check": "npx -y github:ewolf-studio/ewolf-seo-kit build --check",
+    "predeploy": "npm run seo",
     "deploy": "bash deploy.sh",
     "deploy:dry": "bash deploy.sh --dry",
     "deploy:git": "git push origin main"
